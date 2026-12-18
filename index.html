@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE 社群防詐監控</title>
+<meta name="description" content="幫 LINE 社群管理員抓出詐騙和廣告訊息的 Windows 程式。在你自己的電腦上執行，訊息不會上傳。">
+<link rel="icon" href="images/favicon.png">
+<style>
+  :root {
+    --ink: #1c2421; --muted: #5b6763; --line: #dfe5e2; --bg: #f6f8f7; --card: #fff;
+    --accent: #0b7a4b; --accent-soft: #e5f3ec; --warn: #9a5b00; --warn-soft: #fff4e0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.75; font-size: 16px; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: var(--card); border-bottom: 1px solid var(--line); padding: 56px 0 44px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 64px; height: 64px; border-radius: 14px; }
+  h1 { font-size: 34px; margin: 0; letter-spacing: .02em; }
+  .tagline { font-size: 19px; color: var(--muted); margin: 18px 0 26px; max-width: 720px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .small { font-size: 14px; color: var(--muted); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 30px; font-size: 15px; }
+  nav.toc a { color: var(--muted); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 24px; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card p { margin: 0; color: var(--muted); }
+  figure { margin: 0 0 30px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+               display: block; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+  .note.warn { background: var(--warn-soft); border: 1px solid #f0d6a8; }
+  .note.info { background: var(--accent-soft); border: 1px solid #c4e3d3; }
+  .note b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+          border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f0f3f2; font-weight: 600; white-space: nowrap; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px;
+            margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 2px; color: var(--muted); }
+  code, kbd { background: #eef2f0; border-radius: 5px; padding: 1px 6px; font-size: 14px;
+              font-family: Consolas, "Courier New", monospace; }
+  footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted);
+           font-size: 14px; }
+  @media (max-width: 600px) { h1 { font-size: 27px; } .tagline { font-size: 17px; } header.hero { padding: 36px 0 30px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="images/icon.png" alt="LINE 社群防詐監控的圖示：綠色盾牌加勾勾">
+      <h1>LINE 社群防詐監控</h1>
+    </div>
+    <p class="tagline">幫 LINE 社群管理員抓出詐騙和廣告訊息的 Windows 程式。它在你自己的電腦上執行，訊息不會上傳；你確認過的判斷會讓它越判越準。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/charlie711207/line-spam-guard-releases/releases/latest">下載 Windows 版</a>
+      <a class="btn ghost" href="#install">安裝步驟</a>
+      <span class="small">免費使用・Windows 10 / 11・需要 LINE 電腦版</span>
+    </div>
+    <nav class="toc" aria-label="本頁目錄">
+      <a href="#features">它做什麼</a><a href="#screens">畫面</a><a href="#install">下載與安裝</a>
+      <a href="#daily">平常怎麼用</a><a href="#kick">強制退出與刪除訊息</a><a href="#privacy">隱私</a>
+      <a href="#faq">常見問題</a><a href="#notice">注意事項</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="features">
+  <h2>它做什麼</h2>
+  <div class="grid">
+    <div class="card"><h3>自動讀取所有社群</h3>
+      <p>監看 LINE 電腦版裡每個社群的新訊息，不用你一個一個點開，也不會移動你的滑鼠。</p></div>
+    <div class="card"><h3>判斷詐騙和廣告</h3>
+      <p>看話術、聯絡方式、可疑帳號等多項條件一起判斷，可疑的訊息列出來給你確認。不需要 AI，也不用把訊息送到網路上判斷。</p></div>
+    <div class="card"><h3>越用越準</h3>
+      <p>你在訊息上按「詐騙／廣告／正常」，程式就照你的確認調整。常見的正常討論不會一直被列出來。</p></div>
+    <div class="card"><h3>看穿短網址和圖片</h3>
+      <p>短網址會追到它真正導向哪裡（例如加 LINE 群、私人帳號）；圖片裡的 QR code 和文字也會讀出來一起判斷。</p></div>
+    <div class="card"><h3>認得管理員皇冠</h3>
+      <p>真正的管理員不判斷；暱稱冒充管理員、或把皇冠畫在大頭貼裡的帳號會被抓出來。</p></div>
+    <div class="card"><h3>可以允許廣告的社群</h3>
+      <p>買賣、團購這類本來就有廣告的社群，可以設成允許廣告，只抓詐騙。</p></div>
+    <div class="card"><h3>規則持續更新</h3>
+      <p>有新的判斷規則時程式會通知你，按「套用」就換；不滿意可以退回上一版。</p></div>
+    <div class="card"><h3>管理員工具（預設關閉）</h3>
+      <p>你是管理員的社群，可以打開「強制退出」和「刪除訊息」，由程式在電腦閒置時替你操作 LINE。</p></div>
+  </div>
+</section>
+
+<section id="screens">
+  <h2>畫面</h2>
+  <p class="small">以下畫面裡的社群、暱稱與訊息都是示範資料。</p>
+  <figure>
+    <img src="images/review.png" alt="主畫面：左邊是社群列表和每個社群的可疑訊息數，右邊是可疑訊息卡片，每張卡片有判斷分數、命中的條件，以及詐騙、廣告、正常三個按鈕">
+    <figcaption><b>審核可疑訊息。</b>左邊是社群列表，右邊是可疑訊息。每則訊息寫出它為什麼可疑，按「詐騙／廣告／正常」確認（鍵盤 1、2、3 也可以）。</figcaption>
+  </figure>
+  <figure>
+    <img src="images/kicks.png" alt="管理與設定的強制退出分頁：上方是強制退出、刪除訊息、自動強制退出三個開關，下方是處理紀錄">
+    <figcaption><b>強制退出與刪除訊息。</b>這兩個功能預設關閉，要在「管理與設定 → 強制退出」自己打開（圖中是打開後的樣子）。每一位都有紀錄：什麼時候退出、刪了哪幾則。</figcaption>
+  </figure>
+  <figure>
+    <img src="images/updates.png" alt="規則更新分頁：顯示目前使用的規則版本、立即檢查按鈕，以及有新規則時要通知或自動套用的選項">
+    <figcaption><b>規則更新。</b>每 6 小時檢查一次新規則，可以選擇「通知我再套用」或「自動套用」。</figcaption>
+  </figure>
+</section>
+
+<section id="install">
+  <h2>下載與安裝</h2>
+  <ol class="steps">
+    <li>到 <a href="https://github.com/charlie711207/line-spam-guard-releases/releases/latest">Releases</a> 下載最新版的 <code>line-spam-guard-&lt;版本&gt;-windows.zip</code>。</li>
+    <li>在 zip 上按右鍵 →「解壓縮全部」，放到一個固定的資料夾，例如「文件」或 D 槽。<b>不要放在 Program Files</b>，也不要直接在 zip 裡執行：程式會在自己旁邊建立 <code>data</code> 資料夾存放紀錄。</li>
+    <li>打開解壓縮出來的「LINE防詐監控」資料夾，雙擊 <code>LINE防詐監控.exe</code>。想放在桌面，可以對它按右鍵 →「傳送到」→「桌面（建立捷徑）」。</li>
+    <li>第一次打開會出現「第一次使用」指引：開啟電腦版 LINE、取得社群列表、設定監控時間（可略過），照著做完就開始監控。</li>
+  </ol>
+
+  <div class="note warn">
+    <b>出現「Windows 已保護您的電腦」：</b>Windows 對下載的人還不多、也沒有購買程式碼簽章的新程式都會這樣提醒。按視窗裡的「其他資訊」，再按「仍要執行」，同一台電腦只要做一次。請只從本頁的 Releases 下載，不要執行別人用訊息或 Email 傳給你的檔案。
+  </div>
+
+  <h3>使用條件</h3>
+  <table>
+    <tr><th>電腦</th><td>Windows 10 或 11（64 位元）。監控時電腦要開著，不能睡眠。程式視窗用的是 Microsoft Edge WebView2，Windows 11 內建，Windows 10 通常也已經有。</td></tr>
+    <tr><th>LINE</th><td>安裝並登入 LINE 電腦版。LINE 視窗要開著，<b>不能縮到最小</b>（可以放在副螢幕，或被其他視窗蓋住）。</td></tr>
+    <tr><th>強制退出、刪除訊息</th><td>只在你是管理員的社群能用，而且要先在程式裡打開（預設關閉）。</td></tr>
+  </table>
+</section>
+
+<section id="daily">
+  <h2>平常怎麼用</h2>
+  <ul>
+    <li><b>按視窗的 ✕ 只會收到右下角</b>，監控照常執行。點右下角的綠色盾牌圖示打開視窗；按右鍵 →「結束監控」才會停止。</li>
+    <li>程式只收它啟動之後的新訊息，關掉期間的訊息不會補抓，所以平常就讓它開著。</li>
+    <li>你正在用 LINE 時，程式會先停下來等你，不會在你打字時切換聊天室。程式切換聊天室去讀新訊息，那些社群的訊息會變成已讀。</li>
+    <li>建議把 LINE 聊天清單切到上方的「社群」分頁：清單裡只有社群，讀得比較快，也不會碰到私人聊天。</li>
+    <li>可以設定「監控時間」，例如只在晚上和假日監控。</li>
+    <li>程式裡的「管理與設定 → 使用說明」有完整說明；「設定檢查」會告訴你還有哪一步沒完成。</li>
+  </ul>
+</section>
+
+<section id="kick">
+  <h2>強制退出與刪除訊息（預設關閉）</h2>
+  <p>這兩個功能會由程式替你在 LINE 裡操作，所以預設是關閉的。需要時在「管理與設定 → 強制退出」打開。</p>
+  <div class="grid">
+    <div class="card"><h3>強制退出</h3>
+      <p>打開後，可疑訊息上會出現「強制退出…」。它會列出這個發文者，以及最近貼過相同內容、或在你其他社群同名同頭像的帳號，你勾選確認後才處理。被強制退出的人無法再加入，要解除請到 LINE 社群設定的「禁止加入的黑名單」。</p></div>
+    <div class="card"><h3>刪除訊息</h3>
+      <p>打開後，被強制退出的人貼過的訊息會替全員刪除，所有成員都看不到，刪了不能復原。一次貼好幾張的圖片（相簿）電腦版刪不掉，程式會列出來請你用手機刪。</p></div>
+    <div class="card"><h3>自動強制退出</h3>
+      <p>另一個開關，要先打開強制退出才能用。有人貼出你標過「詐騙」的相同內容、或訊息被判為詐騙 95 分以上時，不等你確認直接處理，每小時最多 10 位。</p></div>
+  </div>
+  <div class="note info">
+    <b>程式怎麼避免出錯：</b>只在電腦閒置 10 秒後才操作，你一碰滑鼠或鍵盤就停下；每一位都先核對名字和頭像，同名但頭像不同的人不會動；有管理員皇冠的人、你設成可信帳號的人一律不處理。
+  </div>
+</section>
+
+<section id="privacy">
+  <h2>隱私</h2>
+  <ul>
+    <li>讀到的訊息、頭像、你的標記和設定，都只存在你電腦上程式旁邊的 <code>data</code> 資料夾。沒有標記的訊息預設 24 小時後自動刪除。</li>
+    <li>除了你自己打開的「回報給開發者」，程式會連到網路的只有兩件事：查訊息裡的網址實際導向哪裡，以及檢查有沒有新的判斷規則。檢查規則只下載，不上傳你的任何資料。</li>
+    <li>「回報給開發者」預設關閉。打開後，只有你標成「詐騙」的訊息會在 10 分鐘後送出，而且送出前先在你的電腦上去識別化：電話、LINE ID、群組代碼換成假的，暱稱和社群名稱換成〔成員〕〔社群〕，不送頭像和時間。程式裡的「回報紀錄」列出每一則實際送出的內容。</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>常見問題</h2>
+  <details><summary>想讓程式開機時自動啟動？</summary>
+    <p>按 <kbd>Win</kbd> + <kbd>R</kbd>，輸入 <code>shell:startup</code> 按確定，把 <code>LINE防詐監控.exe</code> 的捷徑放進打開的資料夾。想開機時只放右下角圖示、不開視窗，在捷徑的「內容 → 目標」最後加上一個空格和 <code>--hidden</code>。</p></details>
+  <details><summary>怎麼更新到新版？</summary>
+    <p>先在右下角圖示按右鍵 →「結束監控」，再把新版的 zip 解壓縮到原本的位置覆蓋。<code>data</code> 資料夾裡的紀錄和設定會保留。判斷規則的更新不用重新下載程式，程式會自己通知你。</p></details>
+  <details><summary>LINE 視窗被縮到最小怎麼辦？</summary>
+    <p>縮到最小時讀不到內容。你的滑鼠和鍵盤 5 分鐘沒動時，程式會自己把 LINE 視窗打開，再把焦點還給你原本在用的視窗。</p></details>
+  <details><summary>判斷錯了怎麼辦？</summary>
+    <p>在那則訊息上按正確的類別（例如「正常」），程式會照你的確認調整。相同內容以後不會再被列為可疑。</p></details>
+  <details><summary>怎麼移除？</summary>
+    <p>右下角圖示按右鍵 →「結束監控」，再把整個「LINE防詐監控」資料夾刪掉即可。程式沒有安裝到系統裡。</p></details>
+</section>
+
+<section id="notice">
+  <h2>注意事項</h2>
+  <ul>
+    <li>本程式不是 LINE 官方程式，與 LY Corporation（LINE）沒有任何關係。LINE 是 LY Corporation 的商標。</li>
+    <li>程式透過 Windows 的協助工具介面讀取 LINE 電腦版的視窗。LINE 改版後，部分功能可能暫時失效。</li>
+    <li>判斷結果可能有錯，處理前請先確認。強制退出和刪除訊息由你自己決定是否打開；自動操作 LINE 是否符合 LINE 的使用條款，請自行判斷，使用風險由使用者自行負擔。</li>
+    <li>本程式免費提供，不開放原始碼。</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">LINE 社群防詐監控・<a href="https://github.com/charlie711207/line-spam-guard-releases/releases">所有版本</a></div>
+</footer>
+
+</body>
+</html>
