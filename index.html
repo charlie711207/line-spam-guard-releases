@@ -89,6 +89,13 @@
   .tag { display: inline-block; font-size: 12px; font-weight: 700; margin-bottom: 10px; padding: 2px 9px;
          border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
   .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  /* a card across both columns: text on the left, numbered steps on the right */
+  .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; align-items: center; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
+              font-size: 15px; line-height: 1.6; }
+  .steps li::before { content: counter(step); width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+                      background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 14px; }
 
   /* how it judges: an example card like the program's */
   .demo { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; }
@@ -153,7 +160,7 @@
   footer .credit a { font-weight: 600; }
 
   @media (max-width: 880px) {
-    .hero-grid, .grid2, .grid3, .demo { grid-template-columns: 1fr; }
+    .hero-grid, .grid2, .grid3, .demo, .card.wide { grid-template-columns: 1fr; }
     .trust { grid-template-columns: 1fr 1fr; }
     .nav-links { display: none; }
     .hero { padding-top: 36px; }
@@ -227,7 +234,17 @@
       <p>真正的管理員不判斷；暱稱冒充管理員、或把皇冠畫在大頭貼裡的帳號會被抓出來。買賣、團購社群可以設成「允許廣告」，只抓詐騙。</p></div>
     <div class="card"><span class="tag">越用越準</span>
       <h3>照你的確認學習，規則持續更新</h3>
-      <p>你按「詐騙／廣告／正常」，它就照著調整，常見的正常討論不會一直出現。有新的判斷規則時會通知你，不滿意可以退回上一版。也可以請 ChatGPT 這類 AI 從你的詐騙庫找新規則，試算過再加上去。</p></div>
+      <p>你按「詐騙／廣告／正常」，它就照著調整，常見的正常討論不會一直出現。有新的判斷規則時會通知你，不滿意可以退回上一版。</p></div>
+    <div class="card wide">
+      <div><span class="tag">用 AI 加規則</span>
+        <h3>請 ChatGPT、Claude、Gemini 從你的詐騙庫找新規則</h3>
+        <p>詐騙庫可以匯出成給 AI 的檔案，開頭已經寫好要 AI 做什麼，暱稱、社群名稱、電話、LINE ID 都先遮掉；要不要交給 AI 由你決定，程式不會自己上傳。AI 建議的是你自己的規則，疊在程式的規則上一起用，之後的規則更新不會蓋掉它，不要了隨時可以移除。</p></div>
+      <ol class="steps">
+        <li><span>在「詐騙庫」按「匯出給 AI」。</span></li>
+        <li><span>把檔案交給 AI，跟它說「請照檔案開頭的說明做」。</span></li>
+        <li><span>把 AI 的回覆貼回「你的規則」，按「先試算」，看會多抓幾則、會不會誤抓你標成正常的訊息。</span></li>
+        <li><span>勾選要的規則，按「套用」。</span></li>
+      </ol></div>
   </div>
 </section>
 
