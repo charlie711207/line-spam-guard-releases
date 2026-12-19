@@ -4,7 +4,7 @@
 
 **完整說明：https://charlie711207.github.io/line-spam-guard-releases/**
 
-製作：[A+策略網](https://aplus.trading)
+製作：[查理愛亂搞](https://www.facebook.com/CharlieTinkers)
 
 <img src="images/review.png" width="760" alt="主畫面：左邊是社群列表，右邊是可疑訊息卡片，每張卡片有判斷分數、命中的條件，以及詐騙、廣告、正常三個按鈕">
 
